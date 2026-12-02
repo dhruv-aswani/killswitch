@@ -1,6 +1,6 @@
 # killswitch
 
-Access-control configuration for a private desktop application.
+Access-control configuration for a private application.
 
 This repository contains the public allowlist that the application reads at startup. The application source and deployment configuration are private.
 
@@ -9,15 +9,12 @@ This repository contains the public allowlist that the application reads at star
 - `allow.json` - status flag, minimum supported version, operator message, and authorized user hashes.
 - `allow.txt` - legacy allowlist placeholder.
 
-## How it works
+## Fields
 
-The desktop client fetches `allow.json` and checks:
-
-1. `status` is `active`.
-2. The installed client version is at least `min_version`.
-3. The current user has a matching entry in `whitelist`.
-
-If any check fails, the client shows the optional `message` and disables access.
+- `status` - whether the allowlist is active.
+- `min_version` - minimum supported client version.
+- `message` - optional message shown by the client.
+- `whitelist` - map of user identifiers to SHA-256 hashes.
 
 ## Notes
 
